@@ -1,0 +1,17 @@
+<?php
+$list = ['1 つ目', '2 つ目'];
+include_once('../htmlheader.html');
+?>
+</head>
+<body>
+<header><nav><a href="/denthub-autoimprove-test/">トップ</a> <a href="/denthub-autoimprove-test/shinbi/">審美</a></nav></header>
+<main>
+<h1>矯正の相談</h1>
+<p>矯正の相談の見本の文です。実在の医院ではありません。</p>
+<p>お電話 <a href="tel:0000-00-0000">0000-00-0000</a></p>
+<?php foreach ($list as $x) { ?>
+<p>繰り返し <?php echo e($x); ?></p>
+<?php } ?>
+</main>
+</body>
+</html>

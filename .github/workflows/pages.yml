@@ -19,8 +19,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # PHP で組み立てるページの見本（医院のサーバーの代わりに、公開の前に 1 度だけ PHP を通す）
+      - run: |
+          cp -r site out
+          (cd site && find . -name index.html) | while read -r f; do
+            d=$(dirname "$f" | sed 's#^\.##')
+            (cd "site$d" && REQUEST_URI="/denthub-autoimprove-test$d/" php index.html) > "out/$f"
+          done
+          rm -f out/htmlheader.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: out
       - id: deployment
         uses: actions/deploy-pages@v4
